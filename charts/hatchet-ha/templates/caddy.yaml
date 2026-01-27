@@ -59,8 +59,8 @@ spec:
       - name: caddyfile-volume
         configMap:
           name: hatchet-caddy-config
-{{- if .Values.caddy.extraVolumes }}
-{{ toYaml .Values.caddy.extraVolumes | indent 8 }}
+{{- with .Values.caddy.extraVolumes }}
+{{ toYaml . | indent 8 }}
 {{- end }}
 ---
 apiVersion: v1
