@@ -41,6 +41,7 @@ spec:
       labels:
         app: caddy
     spec:
+      serviceAccountName: "{{ .Values.serviceAccount.name }}"
       containers:
       - name: caddy
         image: "{{ .Values.caddy.image.repository }}:{{ required "Please set a value for .Values.caddy.image.tag" .Values.caddy.image.tag }}"
