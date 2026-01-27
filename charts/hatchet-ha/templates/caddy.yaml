@@ -53,7 +53,7 @@ spec:
           mountPath: /etc/caddy/Caddyfile
           subPath: Caddyfile
 {{- with .Values.caddy.extraContainers }}
-{{ toYaml . | indent 6 }}
+{{ toYaml . | indent 8 }}
 {{- end }}
       volumes:
       - name: caddyfile-volume
