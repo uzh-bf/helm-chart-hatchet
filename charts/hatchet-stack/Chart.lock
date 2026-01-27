@@ -14,5 +14,5 @@ dependencies:
 - name: rabbitmq
   repository: https://charts.bitnami.com/bitnami
   version: 12.15.0
-digest: sha256:138492c4171a2540ff2c7531a80b39b369433d8ab350322bac11ea736c673582
-generated: "2025-04-03T13:07:41.084855-04:00"
+digest: sha256:6f6d0387c7ffcfde0ca639568cae40b3f071aba3d395f6b64bc3c06bece4066f
+generated: "2026-01-27T10:46:51.145138+01:00"
