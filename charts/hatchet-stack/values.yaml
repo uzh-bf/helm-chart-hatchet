@@ -6,7 +6,7 @@ sharedConfig:
   # if set, this image tag will be used for all Hatchet components (api, engine, frontend)
   # individual component image.tag values will be used as fallbacks if this is not set
   image:
-    tag: "v0.58.0"
+    tag: "v0.84.0"
 
   # these are the most commonly configured values
   serverUrl: "http://localhost:8080"
@@ -27,12 +27,19 @@ api:
   replicaCount: 2
   image:
     repository: "ghcr.io/hatchet-dev/hatchet/hatchet-api"
-    tag: "v0.58.0"
+    tag: "v0.84.0"
     pullPolicy: "IfNotPresent"
+  # Retain failed Helm hook Jobs (currently the pre-upgrade migration hook) so logs survive for debugging.
+  retainFailedHooks: true
   migrationJob:
+    enabled: true
+    # Number of retries before the migration Job is marked failed.
+    backoffLimit: 1
+    # Hard timeout (seconds) for the migration Job; raise for long-running schema changes.
+    activeDeadlineSeconds: 900
     image:
       repository: "ghcr.io/hatchet-dev/hatchet/hatchet-migrate"
-      tag: "v0.58.0"
+      tag: "v0.84.0"
       pullPolicy: "IfNotPresent"
   serviceAccount:
     create: true
@@ -64,9 +71,11 @@ engine:
   replicaCount: 1
   image:
     repository: "ghcr.io/hatchet-dev/hatchet/hatchet-engine"
-    tag: "v0.58.0"
+    tag: "v0.84.0"
     pullPolicy: "IfNotPresent"
   setupJob:
+    enabled: false
+  migrationJob:
     enabled: false
   service:
     externalPort: 7070
@@ -104,7 +113,7 @@ frontend:
   enabled: true
   image:
     repository: "ghcr.io/hatchet-dev/hatchet/hatchet-frontend"
-    tag: "v0.58.0"
+    tag: "v0.84.0"
     pullPolicy: "IfNotPresent"
   service:
     externalPort: 8080

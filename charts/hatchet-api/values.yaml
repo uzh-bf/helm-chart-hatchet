@@ -1,11 +1,11 @@
 # sharedConfig (typically passed from parent chart)
 sharedConfig:
   image:
-    tag: "v0.58.0"
+    tag: "v0.84.0"
 
 image:
   repository: "ghcr.io/hatchet-dev/hatchet/hatchet-api"
-  tag: "v0.58.0"
+  tag: "v0.84.0"
   pullPolicy: "IfNotPresent"
 
 postgresImage:
@@ -17,21 +17,25 @@ setupJob:
   enabled: true
   image:
     repository: "ghcr.io/hatchet-dev/hatchet/hatchet-admin"
-    tag: "v0.58.0"
+    tag: "v0.84.0"
     pullPolicy: "IfNotPresent"
 
 migrationJob:
   enabled: true
+  # Number of retries before the migration Job is marked failed.
+  backoffLimit: 1
+  # Hard timeout (seconds) for the migration Job; raise for long-running schema changes.
+  activeDeadlineSeconds: 900
   image:
     repository: "ghcr.io/hatchet-dev/hatchet/hatchet-migrate"
-    tag: "v0.58.0"
+    tag: "v0.84.0"
     pullPolicy: "IfNotPresent"
 
 seedJob:
   enabled: true
   image:
     repository: "ghcr.io/hatchet-dev/hatchet/hatchet-admin"
-    tag: "v0.58.0"
+    tag: "v0.84.0"
     pullPolicy: "IfNotPresent"
 
 quickstartJob:
@@ -54,7 +58,8 @@ cloudSQLSidecar:
       cpu: 500m
       memory: 512Mi
 
-retainFailedHooks: false
+# Retain failed Helm hook Jobs (currently the pre-upgrade migration hook) so logs survive for debugging.
+retainFailedHooks: true
 
 env: {}
 
